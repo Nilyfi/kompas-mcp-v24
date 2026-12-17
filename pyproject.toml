@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kompas-mcp-v24"
-version = "0.1.7"
+version = "0.1.8"
 description = "Локальный MCP для построения и проверки двумерных чертежей КОМПАС-3D v24"
 readme = "README.md"
 keywords = ["kompas-3d", "mcp", "cad", "cdw", "drafting"]
@@ -16,7 +16,8 @@ classifiers = [
 ]
 requires-python = ">=3.12"
 dependencies = ["mcp>=1.25,<2", "Pillow>=11,<15"]
-license-files = ["THIRD_PARTY_NOTICES.txt"]
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.txt"]
 
 [project.urls]
 Homepage = "https://github.com/Nilyfi/kompas-mcp-v24"

@@ -35,13 +35,13 @@ $python = (Resolve-Path '.venv/Scripts/python.exe').Path
 
 ### Установка готового пакета
 
-Можно обойтись без клонирования. Скачайте wheel и `SHA256SUMS.txt` из [релиза v0.1.7](https://github.com/Nilyfi/kompas-mcp-v24/releases/tag/v0.1.7). В папке загрузки сравните SHA-256 с опубликованным значением, затем установите пакет в отдельную среду.
+Можно обойтись без клонирования. Скачайте wheel и `SHA256SUMS.txt` из [релиза v0.1.8](https://github.com/Nilyfi/kompas-mcp-v24/releases/tag/v0.1.8). В папке загрузки сравните SHA-256 с опубликованным значением, затем установите пакет в отдельную среду.
 
 ```powershell
-Get-FileHash .\kompas_mcp_v24-0.1.7-py3-none-any.whl -Algorithm SHA256
+Get-FileHash .\kompas_mcp_v24-0.1.8-py3-none-any.whl -Algorithm SHA256
 py -3.12 -m venv .venv
 $python = (Resolve-Path '.venv/Scripts/python.exe').Path
-& $python -m pip install ".\kompas_mcp_v24-0.1.7-py3-none-any.whl[kompas]"
+& $python -m pip install ".\kompas_mcp_v24-0.1.8-py3-none-any.whl[kompas]"
 & $python -P -m kompas_mcp24 --version
 ```
 
@@ -94,5 +94,9 @@ $python = (Resolve-Path '.venv/Scripts/python.exe').Path
 ## Дальше
 
 [Все инструменты и примеры](docs/guide.md) · [Настройка навыка](skills/kompas-mcp-v24/references/stdio.md) · [Разработка и тесты](CONTRIBUTING.md) · [Уведомления о стороннем коде](THIRD_PARTY_NOTICES.txt)
+
+## Лицензия
+
+Проект распространяется под лицензией [MIT](LICENSE). © 2026 Nilyfi.
 
 Часть Windows-адаптера основана на [noki1928/kompas-mcp](https://github.com/noki1928/kompas-mcp). Для этих фрагментов сохранены исходное уведомление и лицензия MIT.

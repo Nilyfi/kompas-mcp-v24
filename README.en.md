@@ -21,7 +21,7 @@ $python = (Resolve-Path '.venv/Scripts/python.exe').Path
 
 The example launches the offline server in a temporary directory, builds a circle, axes and a hatch, saves a checkpoint and verifies all three objects after reopening. It uses no CAD application. On Linux, create a virtual environment with `python3.12 -m venv .venv`, then use `.venv/bin/python -m pip install .` and `.venv/bin/python -P examples/quickstart.py`.
 
-To install a prebuilt package, download the wheel and checksums from [v0.1.7](https://github.com/Nilyfi/kompas-mcp-v24/releases/tag/v0.1.7), verify SHA-256, then run `python -m pip install "./kompas_mcp_v24-0.1.7-py3-none-any.whl[kompas]"` in your environment. The wheel includes a Russian-language [agent skill](skills/kompas-mcp-v24/SKILL.md).
+To install a prebuilt package, download the wheel and checksums from [v0.1.8](https://github.com/Nilyfi/kompas-mcp-v24/releases/tag/v0.1.8), verify SHA-256, then run `python -m pip install "./kompas_mcp_v24-0.1.8-py3-none-any.whl[kompas]"` in your environment. The wheel includes a Russian-language [agent skill](skills/kompas-mcp-v24/SKILL.md).
 
 ## Connect a client
 
@@ -59,5 +59,9 @@ List tools, then call `cad_commands` with `{"action":"list","section":"mcp","lim
 API edit consent and UI control are separate. A UI step requires an explicit handoff and an operator or compatible client to perform the input. The client can receive file paths, geometry, annotations and images. Read [Security](SECURITY.md) before connecting sensitive data.
 
 [Tool guide (Russian)](docs/guide.md) · [Contributing](CONTRIBUTING.md) · [Third-party notices](THIRD_PARTY_NOTICES.txt)
+
+## License
+
+KOMPAS MCP v24 is available under the [MIT License](LICENSE). © 2026 Nilyfi.
 
 This is an independent project. Parts of the Windows adapter are adapted from [noki1928/kompas-mcp](https://github.com/noki1928/kompas-mcp) under MIT.
