@@ -1,0 +1,14 @@
+{
+  "view": "section",
+  "frame": "view_mm",
+  "operations": [
+    {"id": "disk", "op": "circle", "center": [0, 0], "radius": 2.25, "style": "Основная"},
+    {"id": "disk.axes", "op": "center_mark", "target": "disk", "axes": ["horizontal", "vertical"]},
+    {"id": "disk.fill", "op": "hatch", "outer": ["disk"], "islands": [], "seed": [0, 0.8], "angle_deg": 45, "spacing_mm": 1.25}
+  ],
+  "checks": [
+    {"target": "disk", "properties": ["native_type", "center", "radius", "style"]},
+    {"target": "disk.axes", "properties": ["native_center_mark_or_circle_axes", "center", "axes"]},
+    {"target": "disk.fill", "properties": ["native_type", "outer", "islands", "angle_deg", "spacing_mm"]}
+  ]
+}

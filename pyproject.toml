@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kompas-mcp-v24"
+version = "0.1.7"
+description = "Локальный MCP для построения и проверки двумерных чертежей КОМПАС-3D v24"
+readme = "README.md"
+keywords = ["kompas-3d", "mcp", "cad", "cdw", "drafting"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+    "Operating System :: Microsoft :: Windows",
+]
+requires-python = ">=3.12"
+dependencies = ["mcp>=1.25,<2", "Pillow>=11,<15"]
+license-files = ["THIRD_PARTY_NOTICES.txt"]
+
+[project.urls]
+Homepage = "https://github.com/Nilyfi/kompas-mcp-v24"
+Documentation = "https://github.com/Nilyfi/kompas-mcp-v24/blob/main/docs/guide.md"
+Issues = "https://github.com/Nilyfi/kompas-mcp-v24/issues"
+Changelog = "https://github.com/Nilyfi/kompas-mcp-v24/releases"
+
+[project.optional-dependencies]
+kompas = ["pywin32>=308; sys_platform == 'win32'"]
+
+[project.scripts]
+kompas-mcp-v24 = "kompas_mcp24.server:main"
+
+[project.gui-scripts]
+kompas-mcp-panel = "kompas_mcp24.control_panel:gui_main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+include = ["kompas_mcp24*"]
+
+[tool.setuptools.data-files]
+"share/kompas-mcp-v24/skills/kompas-mcp-v24" = ["skills/kompas-mcp-v24/SKILL.md"]
+"share/kompas-mcp-v24/skills/kompas-mcp-v24/references" = ["skills/kompas-mcp-v24/references/*.md"]
+"share/kompas-mcp-v24/skills/kompas-mcp-v24/scripts" = ["skills/kompas-mcp-v24/scripts/*.py"]
