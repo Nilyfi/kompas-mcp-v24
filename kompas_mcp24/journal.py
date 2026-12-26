@@ -51,11 +51,19 @@ class Journal:
         self.locks = sorted({directory / "writer.sqlite3", shared / "writer.sqlite3"})
         self.claims = shared / "claims.sqlite3"
         self.owner = os.path.normcase(str(directory))
-        # SQLite serializes the idempotent schema statements. The separate writer
-        # gate protects document operations and can be held throughout a CAD batch.
-        # A second client can initialize and consult the command catalog immediately.
         with self.connection() as conn:
-            conn.executescript("""
+            begin = ""
+            if not conn.execute("SELECT 1 FROM main.sqlite_master LIMIT 1").fetchone():
+                # Only reserve both databases if coordination also needs DDL.
+                # Competing installers cannot safely upgrade a shared read lock
+                # after checking the existing parts of an incomplete schema.
+                ready = conn.execute("""
+                    SELECT count(*) FROM coordination.sqlite_master
+                    WHERE (type='table' AND name IN ('claims', 'checkpoints'))
+                       OR (type='index' AND name='checkpoint_manifest')
+                """).fetchone()[0] == 3
+                begin = "BEGIN DEFERRED;" if ready else "BEGIN IMMEDIATE;"
+            conn.executescript(begin + """
                 CREATE TABLE IF NOT EXISTS documents (
                     id TEXT PRIMARY KEY, address TEXT NOT NULL, state TEXT NOT NULL
                 );
