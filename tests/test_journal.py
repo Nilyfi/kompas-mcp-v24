@@ -17,6 +17,18 @@ def hold_gate(root, entered, release):
 
 
 class JournalTests(unittest.TestCase):
+    def test_new_journal_opens_during_an_uncommitted_coordination_write(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shared = root / "coordination"
+            first = Journal(root / "first", shared)
+            with first.connection() as writer:
+                writer.execute("INSERT INTO coordination.checkpoints VALUES ('part', 'digest', '{}')")
+                second = Journal(root / "second", shared)
+                self.assertEqual(second.history("new"), [])
+                self.assertIsNone(second.checkpoint_at("part"))
+            self.assertEqual(second.checkpoint_at("part"), {})
+
     def test_existing_schema_opens_during_an_uncommitted_write(self):
         with tempfile.TemporaryDirectory() as tmp:
             journal = Journal(Path(tmp))
