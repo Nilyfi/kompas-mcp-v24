@@ -1,8 +1,10 @@
 import multiprocessing
+import sqlite3
 import tempfile
-import unittest
-from pathlib import Path
 import time
+import unittest
+from contextlib import closing
+from pathlib import Path
 
 from kompas_mcp24.journal import Journal
 
@@ -15,6 +17,27 @@ def hold_gate(root, entered, release):
 
 
 class JournalTests(unittest.TestCase):
+    def test_existing_schema_opens_during_an_uncommitted_write(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            journal = Journal(Path(tmp))
+            with journal.connection() as writer:
+                writer.execute("BEGIN IMMEDIATE")
+                self.assertEqual(Journal(Path(tmp)).history("new"), [])
+
+    def test_failed_schema_install_does_not_leave_half_a_journal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "claims.sqlite3"
+            with closing(sqlite3.connect(path)) as db:
+                # An incompatible pre-existing table makes CREATE INDEX fail.
+                db.execute("CREATE TABLE checkpoints (address TEXT PRIMARY KEY)")
+                with self.assertRaises(sqlite3.OperationalError):
+                    Journal(Path(tmp))
+                with closing(sqlite3.connect(Path(tmp) / "journal.sqlite3")) as local:
+                    self.assertIsNone(local.execute("SELECT 1 FROM sqlite_master").fetchone())
+                self.assertIsNone(db.execute("SELECT 1 FROM sqlite_master WHERE name='claims'").fetchone())
+                db.execute("DROP TABLE checkpoints")
+            self.assertEqual(Journal(Path(tmp)).history("new"), [])
+
     def test_another_shared_client_can_initialize_while_a_batch_owns_the_writer_gate(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

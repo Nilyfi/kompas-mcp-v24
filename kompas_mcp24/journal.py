@@ -51,11 +51,11 @@ class Journal:
         self.locks = sorted({directory / "writer.sqlite3", shared / "writer.sqlite3"})
         self.claims = shared / "claims.sqlite3"
         self.owner = os.path.normcase(str(directory))
-        # SQLite serializes the idempotent schema statements. The separate writer
-        # gate protects document operations and can be held throughout a CAD batch.
-        # A second client can initialize and consult the command catalog immediately.
+        # Batch installation on a fresh journal. On reopen, keep the idempotent
+        # checks read-only when another client already has a write transaction.
         with self.connection() as conn:
-            conn.executescript("""
+            fresh = not conn.execute("SELECT 1 FROM main.sqlite_master LIMIT 1").fetchone()
+            conn.executescript(("BEGIN IMMEDIATE;" if fresh else "") + """
                 CREATE TABLE IF NOT EXISTS documents (
                     id TEXT PRIMARY KEY, address TEXT NOT NULL, state TEXT NOT NULL
                 );
